@@ -168,6 +168,18 @@ By default, FovVideoVDP will run the code on a GPU using `gpuArray`s, which requ
 * Both versions are implementation of the same metric, but due to differences in the video loaders, you can expect to see small differences in their predictions - typically up to 0.05 JOD.
 * PyTorch version is a bit faster when running on a GPU. 
 
+## The family of VDP metrics
+
+We have released a series of VDP metrics, each with different features and strengths:
+
+| Metric | Predicts | Features | Prog. language |
+|--------|----------|----------|----------------|
+| [HDR-VDP](https://github.com/gfxdisp/hdrvdp) | Image quality, visibility, contrast distortions | Glare, aging | Matlab |
+| [FovVideoVDP](https://github.com/gfxdisp/FovVideoVDP) | Image/Video quality | Foveated and non-foveated viewing | Matlab, Python (PyTorch) |
+| [ColorVideoVDP](https://github.com/gfxdisp/ColorVideoVDP) | Image/Video quality, tone mapping quality | Colour (chromatic CSF) | Python (PyTorch), [C++/Halide](https://github.com/gfxdisp/ColorVideoVDP-halide), Matlab wrapper |
+
+Each of the above metrics works on both standard- and high-dynamic-range content (SDR/HDR). ColorVideoVDP is the latest metric. It is also the fastest, especially the Halide version. HDR-VDP is the most feature-rich but it is also the slowest and not recommended for video. 
+
 ## Release notes
 
 * v1.2.2 - 24/02/2025
